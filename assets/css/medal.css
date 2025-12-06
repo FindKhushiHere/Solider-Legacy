@@ -1,0 +1,280 @@
+/* Reset styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1;
+    color: #ffffff;
+}
+
+
+
+.hero {
+    background-color: #000000;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+/* Chakra Gallery Section */
+.chakra-gallery {
+    padding: 2rem;
+    background-color: #EBE4CB;
+    text-align: center;
+}
+
+/* Flexbox for Chakra Gallery 3x3 grid */
+.chakra-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+    gap: 20px; /* Space between the cards */
+    justify-items: center; /* Align items in the center */
+}
+
+/* Chakra Card Styling */
+.card {
+    background:  #00221c;
+    box-shadow: 0 2px 5px rgba(255, 253, 253, 0.905);
+    padding: 1rem;
+    width: 100%;
+    max-width: 300px; /* Maximum width for the cards */
+    text-align: center;
+    border-radius: 5px;
+}
+
+/* Chakra Card Image */
+.card-img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Chakra Card Title and Description */
+.card h3 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+.card p {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+}
+
+/* Make Chakra Gallery responsive */
+@media screen and (max-width: 768px) {
+    .chakra-cards {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .chakra-cards {
+        grid-template-columns: 1fr; /* 1 column on small screens */
+    }
+}
+
+.medal-gallery {
+    padding: 2rem;
+    background-color: #EBE4CB;
+    text-align: center;
+}
+
+.medal-gallery h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #FFFFF0; /* Ivory */
+}
+
+.medal-cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.card {
+    background:  #00221c;
+    box-shadow: 0 2px 5px rgba(255, 253, 253, 0.905);
+    margin: 1rem;
+    padding: 1rem;
+    width: 300px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.card-img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    color: #ffffff; /* Emerald Green */
+}
+
+.card p {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+}
+
+/* Heroic Stories Section */
+.heroic-stories {
+    padding: 40px 20px;
+    background-color: #00221c;
+    color: #fff;
+    text-align: center;
+}
+
+.heroic-stories h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #ccc; /* Emerald Green */
+}
+
+.story-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.story-card {
+    background: rgba(0, 0, 0, 0.6); /* Transparent black background */
+    border-radius: 10px;
+    width: calc(33.33% - 20px); /* 3 columns layout */
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+
+.story-card:hover {
+    transform: scale(1.05);
+}
+
+.story-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 3px solid #FFFFF0; /* Ivory */
+}
+
+.story-card h3 {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    color: #FFFFF0; /* Ivory */
+}
+
+.rank {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #ddd;
+    margin-bottom: 10px;
+}
+
+.story {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #f2f2f2;
+    margin: 15px 20px;
+}
+
+/* Interactive Timeline Section */
+.timeline {
+    padding: 2rem;
+    background-color: #164339df;
+    text-align: center;
+}
+
+.timeline h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.timeline p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Submit Your Story Section */
+.submit-story {
+    background-color: #00221c; /* Transparent black background */
+    padding: 2rem;
+    color: white;
+    border-radius: 5px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.submit-story h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #ccc; /* Emerald Green */
+}
+
+.submit-story form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.submit-story label {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    width: 100%;
+}
+
+.submit-story input, .submit-story textarea {
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.submit-story button {
+    padding: 1rem 2rem;
+    background-color: #154138f5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+}
+
+.submit-story button:hover {
+    background-color: #ffffffc7;
+}
+
+/* Conclusion Section */
+.conclusion {
+    padding: 2rem;
+    background-color: #000000;
+    text-align: center;
+}
+
+.conclusion p {
+    font-size: 1.2rem;
+    color: #ffffff;
+}

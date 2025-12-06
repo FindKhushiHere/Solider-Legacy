@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Slider |Dev Mode</title>
+
+    <!-- Link Swiper's CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/storystyle.css">
+    
+</head>
+<body>
+
+  <section class="swiper mySwiper">
+
+    <div class="swiper-wrapper">
+
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="https://sosimg.sgp1.cdn.digitaloceanspaces.com/artist-gallery/4769263_1659503267.webp" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title">Major General Yash Mor</span>
+          <span class="card__name">Major General</span>
+          <p class="card__text">Major General Yash Mor is a distinguished officer of the Indian Army, widely respected....</p>
+          <button class="card__btn"><a href="Bio/bio 1.html">View More </a></button>
+        </div>
+      </div>
+
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="assets/img/storyimage/2.webp" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title">Brigadier (Retd) R. S. Rathore</span>
+          <span class="card__name">Brigadier (Retd)</span>
+          <p class="card__text">Brigadier (Retd) R. S. Rathore is a highly decorated officer of the Indian Army....</p>
+          <button class="card__btn"><a href="Bio/bio 2.html">View More </a></button>
+          
+        </div>
+      </div>
+
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="assets/img/storyimage/3.avif" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title"> General Manoj Pandey Chief of Army Staff (COAS)</span>
+          <span class="card__name">General</span>
+          <p class="card__text">General Manoj Pandey is the 29th Chief of Army Staff of the Indian Army....</p>
+          <button class="card__btn"><a href="Bio/bio 3.html">View More </a></button>
+        </div>
+      </div>
+
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/medium/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTgyYmQ4ZTkwLTRlYjYtMTFlZi05OGRlLTFkNTM0OTA4ODgyMy5qcGc=" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title">Lieutenant General K. J. Singh Dhillon (Retired)</span>
+          <span class="card__name">Lieutenant General</span>
+          <p class="card__text">Lieutenant General K. J. Singh Dhillon, popularly known as "Tiger,"....</p>
+          <button class="card__btn"><a href="Bio/bio 4.html">View More </a></button>
+        </div>
+      </div>
+      
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="assets/img/storyimage/5.webp" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title">Lieutenant General Satish Dua</span>
+          <span class="card__name">Lieutenant General</span>
+          <p class="card__text">Lieutenant General Satish Dua is a retired senior officer of the Indian Army....</p>
+          <button class="card__btn"><a href="Bio/bio 5.html">View More </a></button>
+        </div>
+      </div>
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="assets/img/storyimage/6.webp" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title">Lieutenant General Syed Ata Hasnain</span>
+          <span class="card__name">Lieutenant General</span>
+          <p class="card__text">Lieutenant General Syed Ata Hasnain is a retired officer of the Indian Army who has made significant contributions to....</p>
+          <button class="card__btn"><a href="Bio/bio 6.html">View More </a></button>
+        </div>
+      </div>
+      <div class="card swiper-slide">
+        <div class="card__image">
+          <img src="assets/img/storyimage/7.webp" alt="card image">
+        </div>
+
+        <div class="card__content">
+          <span class="card__title">Major General (Retd) G. D. Bakshi</span>
+          <span class="card__name">Major General</span>
+          <p class="card__text">Major General Bakshi is renowned for his expertise in counter-insurgency operations.</p>
+          <button class="card__btn"><a href="Bio/bio 7.html">View More </a></button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Initialize Swiper -->
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: "auto",
+      coverflowEffect: {
+        rotate: 0,
+        stretch: 0,
+        depth: 300,
+        modifier: 1,
+        slideShadows: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+      },
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Global Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ebe4cb;
+    line-height: 1.6;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(90deg, #052d32, #05322b);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+#search {
+    text-align: center;
+    margin: 20px auto;
+}
+
+#searchBar {
+    width: 80%;
+    max-width: 600px;
+    padding: 12px 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease;
+}
+
+#searchBar:focus {
+    outline: none;
+    border-color: #05322b;
+    box-shadow: 0 0 5px #2f7767c7;
+}
+
+#martyrs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-items: center; /* Ensures proper card alignment */
+    align-items: start; /* Ensures top alignment */
+}
+
+.martyr-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Aligns image and text in a column */
+    justify-content: space-between; /* Distributes space between image, title, and description */
+    height: 100%;
+}
+
+.martyr-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.463);
+}
+
+.martyr-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain; /* Prevents cropping and maintains the image aspect ratio */
+    object-position: center; /* Ensures the image is centered */
+}
+
+.martyr-card h3 {
+    background: linear-gradient(90deg, #05322b, #05322b);
+    color: white;
+    margin: 0;
+    padding: 10px;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.martyr-card p {
+    padding: 15px;
+    text-align: justify;
+    font-size: 0.95rem;
+    color: #000000;
+    line-height: 1.5;
+    flex-grow: 1; /* Allows paragraph to take up available space */
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #searchBar {
+        width: 90%;
+    }
+
+    .martyr-card {
+        padding: 10px;
+    }
+
+    .martyr-card h3 {
+        font-size: 1rem;
+    }
+
+    .martyr-card p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Blog Activity Section */
+#blog-activity {
+    background-color: #05322b;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#blog-activity h2 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Blog Grid Layout */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columns layout */
+    gap: 20px;
+    justify-items: center;
+    align-items: start;
+    
+}
+
+.blog-post {
+    background: #2f7767c7;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-align: center;
+    cursor: pointer;
+}
+
+.blog-post:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.632);
+}
+
+.blog-post h3 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.blog-post p {
+    color: #ffffff;
+    font-size: 1rem;
+    margin-top: 10px;
+    text-align: justify;
+    line-height: 1.5;
+    flex-grow: 1; /* Ensures the paragraph grows to fill available space */
+}
+
+.blog-post .date {
+    color: #c9c5c5;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* Footer */
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-grid {
+        grid-template-columns: 1fr; /* 1 column for small screens */
+    }
+
+    #searchBar {
+        width: 90%;
+    }
+
+    .martyr-card {
+        padding: 10px;
+    }
+
+    .martyr-card h3 {
+        font-size: 1rem;
+    }
+
+    .martyr-card p {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,213 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('/assets/img/Museum/hero-image.jpg'); /* Add your image URL here */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 0;
+    color: #fffffe; /* Text color */
+}
+
+
+/* Header Styles */
+header {
+    background-color: #000000; /* Dark Green */
+    color: white;
+    padding: 2px;
+    display: flex;
+    justify-content: space-between; /* Ensures space between logo and nav */
+    align-items: center; /* Vertically centers items */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.107); /* Adds a subtle shadow */
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+}
+
+header .logo img {
+    width: 50px; /* Adjust the size of the logo */
+    height: 50px; /* Set height to make it a perfect circle */
+    border-radius: 50%; /* This makes the logo circular */
+    object-fit: cover; /* Ensures the logo doesn't stretch or distort */
+    margin-right: 10px; /* Space between logo and text */
+}
+
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+header nav ul li {
+    margin-right: 20px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+header nav ul li a:hover {
+    background-color: #524234; /* Brown hover effect */
+}
+
+/* Hero Section */
+.hero-section {
+    background-image: url('/assets/img/Museum/5f8614ebb61c5c74e8a174ad_2e.\ National\ War\ Memorial\ with\ India\ Gate\ in\ backdrop\ by\ night.png'); /* Replace with the actual path to your uploaded image */
+    background-size: cover;  /* Ensures the image covers the entire hero section */
+    background-position: center;  /* Centers the image */
+    background-repeat: no-repeat;  /* Prevents the image from repeating */
+    padding: 100px 20px;  /* Adds padding to the hero section */
+    min-height: 500px;  /* Adjust the height of the hero section */
+    text-align: center;
+    color: white;
+}
+
+.hero-section h2 {
+    font-size: 48px;  /* Larger text for the heading */
+    color: white;
+}
+
+
+
+/* Section Styles */
+section {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #000000;
+}
+
+/* Gallery Section */
+.galleries-section .gallery-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.galleries-section .gallery-item {
+    background-color: 	#4d784e;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 4px 6px #5f8161;
+    border-radius: 5px;
+    border: 2px solid #729a74; /* Brown border */
+    transition: transform 0.3s ease;
+}
+
+.galleries-section .gallery-item:hover {
+    transform: translateY(-10px); /* Hover effect for gallery item */
+}
+
+.galleries-section .gallery-item img {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+}
+
+.galleries-section .btn {
+    background-color: #afa772; /* Brown button */
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+/* Timeline Section */
+.timeline-section {
+    background-color: #e1d798;
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeline-item {
+    background-color: hsl(169, 100%, 7%);
+    margin: 10px;
+    padding: 20px;
+    width: 80%;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+a.btn {
+    background-color: #0e7760;
+color: #fff;
+text-decoration: none;
+}
+
+/* Tribute Section */
+.tribute-section {
+    background-color: #e1d798;
+}
+
+.tribute-section form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tribute-section textarea {
+    width: 60%;
+    height: 100px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #000000db; /* Brown border for text area */
+    resize: none;
+}
+
+/* Donate Section */
+.donate-section {
+    background-color: #00221c;
+}
+
+footer {
+    background-color: #000000; /* Dark Green */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal img {
+    max-width: 80%;
+    max-height: 80%;
+    border: 3px solid #00221c;
+}
+
+.modal .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+}

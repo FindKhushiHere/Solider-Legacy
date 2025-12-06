@@ -1,0 +1,257 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #266250;
+    color: #000000;
+    line-height: 1.6;
+}
+
+/* Header Section */
+header {
+    background-color: #00221c;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 30px 20px;
+   
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* Navigation Bar */
+nav {
+    position: sticky;
+    top: 0;
+    background-color: #00221c;
+    padding: 10px 0;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2em;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Section Styling */
+section {
+    margin: 20px auto;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 1200px;
+}
+
+h2, h3 {
+    color: #00221c;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Continue Section Styling */
+h4 {
+    font-size: 20px;
+    color: #524234;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Entry Paths List Styling */
+ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 15px;
+}
+
+li strong {
+    color: #00221c;
+}
+
+/* Card Container for Motivational Stories */
+.card-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    width: 280px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card h3 {
+    font-size: 18px;
+    color: #00221c;
+    margin: 15px 0;
+}
+
+.card p {
+    font-size: 14px;
+    color: #524234;
+    margin-bottom: 15px;
+}
+
+.card button {
+    background-color: #524234;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.card button:hover {
+    background-color: #00221c;
+}
+
+/* Story Card Styling */
+.story-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.story-card {
+    background-color: #178f63ad;
+    padding: 15px;
+    width: 280px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-10px);
+}
+
+.story-card h4 {
+    color: #00221c;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.story-card p {
+    font-size: 14px;
+    color: #524234;
+}
+
+/* Resources Section */
+.resources ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.resources ul li {
+    margin-bottom: 15px;
+}
+
+.resources ul li a {
+    color: #00221c;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.resources ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Footer Section */
+
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 10px;
+    }
+
+    .story-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    section {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2, h3 {
+        font-size: 22px;
+    }
+
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+
+    .story-card {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+}

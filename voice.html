@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soldier Legacy</title>
+    <style>
+        /* Button styles */
+        .custom-button {
+            position: fixed;
+            right: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 5px;
+            z-index: 1000;
+            width: 130px;
+            margin-bottom: 10px; /* Space between buttons */
+        }
+        #voiceButton {
+            top: 70px;
+        }
+        #musicButton {
+            top: 130px;
+        }
+
+        /* Container for the buttons */
+        .button-container {
+            position: fixed;
+            right: 20px;
+            top: 50px; /* Start position */
+            z-index: 1000;
+        }
+
+        /* Video container placed beside buttons */
+        .video-container {
+            position: fixed;
+            right: 170px; /* Place video next to buttons */
+            top: 70px; /* Align video with buttons */
+            width: 120px; /* Small video width */
+            height: 60px; /* Small video height */
+            z-index: 1000;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container for buttons -->
+    <div class="button-container">
+        <!-- Buttons for Voice and Music -->
+        <button id="voiceButton" class="custom-button">🔊 Start Voice</button>
+        <button id="musicButton" class="custom-button">🎵 Start Music</button>
+    </div>
+
+    <!-- Video container placed beside buttons -->
+    <div class="video-container">
+        <iframe id="musicVideo" src="https://www.youtube.com/embed/EnqGRbrY4RY?autoplay=0&mute=0" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <script>
+        let voices = [];
+        // Load voices once the voices are available
+        speechSynthesis.onvoiceschanged = function() {
+            voices = speechSynthesis.getVoices();
+        };
+
+        // Function to play the welcome voice message
+        function playWelcomeMessage() {
+            let speech = new SpeechSynthesisUtterance("Welcome to Soldier Legacy, where we preserve memories of our bravehearts.");
+            speech.rate = 0.9;
+            speech.pitch = 1.5;
+
+            if (voices.length === 0) {
+                setTimeout(playWelcomeMessage, 100); // Retry if voices are not loaded yet
+                return;
+            }
+
+            let femaleVoices = voices.filter(voice => voice.name.toLowerCase().includes("female"));
+
+            if (femaleVoices.length > 0) {
+                speech.voice = femaleVoices[0];
+            } else {
+                speech.voice = voices[0]; // Fallback if no female voice is found
+            }
+
+            speechSynthesis.speak(speech);
+        }
+
+        setTimeout(playWelcomeMessage, 10000);
+
+        let isVoicePlaying = false;
+        function toggleVoiceMessage() {
+            if (!isVoicePlaying) {
+                playWelcomeMessage();
+                document.getElementById("voiceButton").textContent = "⏸ Stop Voice";
+            } else {
+                speechSynthesis.cancel();
+                document.getElementById("voiceButton").textContent = "🔊 Start Voice";
+            }
+            isVoicePlaying = !isVoicePlaying;
+        }
+        document.getElementById("voiceButton").addEventListener("click", toggleVoiceMessage);
+
+        // Online music play/pause functionality
+        let isMusicPlaying = false;
+
+        function toggleMusic() {
+            let musicIframe = document.getElementById("musicVideo");
+            let currentSrc = musicIframe.src;
+
+            if (isMusicPlaying) {
+                // Pause the video by resetting autoplay (this will stop playing without restarting)
+                musicIframe.src = "https://www.youtube.com/embed/EnqGRbrY4RY?autoplay=0&mute=0";
+                document.getElementById("musicButton").textContent = "🎵 Start Music";
+            } else {
+                // Play the video (start music)
+                musicIframe.src = "https://www.youtube.com/embed/EnqGRbrY4RY?autoplay=1&mute=0";
+                document.getElementById("musicButton").textContent = "⏸ Stop Music";
+                
+                // Stop the music after 25 seconds
+                setTimeout(() => {
+                    // Pause the video after 25 seconds
+                    musicIframe.src = "https://www.youtube.com/embed/EnqGRbrY4RY?autoplay=0&mute=0";
+                    document.getElementById("musicButton").textContent = "🎵 Start Music";
+                }, 25000);  // 25 seconds
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // Button Click Event for Music
+        document.getElementById("musicButton").addEventListener("click", toggleMusic);
+    </script>
+
+</body>
+</html>

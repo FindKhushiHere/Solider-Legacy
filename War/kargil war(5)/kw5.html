@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sino-Indian War-1962</title>
+  <link rel="stylesheet" href="kw5.css">
+  <style>
+    /* Increase font size for better readability */
+    body {
+      font-size: 1.2rem;
+    }
+
+    /* Transparent voice button with fixed position and smaller size */
+    #speak-btn {
+      font-size: 1rem; /* Smaller font size */
+      padding: 8px 15px; /* Smaller padding */
+      position: fixed; /* Keep the button fixed in the same spot */
+      top: 1cm; /* Move the button slightly higher */
+      right: 20px;
+      cursor: pointer;
+      background-color: transparent;
+      color: #477ca7;
+      border: 2px solid black; /* Black border */
+      border-radius: 5px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      z-index: 1000; /* Ensure it's on top of other elements */
+    }
+
+    #speak-btn:hover {
+      background-color: #477ca7;
+      color: white;
+    }
+
+    /* Make headings and text larger */
+    h1, h2 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <button id="speak-btn">🔊 Speak</button>
+  
+  <main id="main">
+    <h1 id="title">Kargil War-1999</h1>
+    <h2> Pakistani intrusion into Kargil district, Kashmir</h2>
+    
+    <figure id="img-div">
+      <img id="image" src="https://preview.redd.it/indian-soldiers-with-captured-pakistani-guns-and-munitions-v0-ff9tdn1w23nc1.jpeg?auto=webp&s=16f3561bb05a23d8e793dfba11a730ddbf416add" 
+           alt="Kashmir War Image" style="height: 400px; width: 800px;">
+      <figcaption id="img-caption">Kargil War-1999</figcaption>
+    </figure>
+
+    <section id="tribute-info">
+      <p>The Kargil War of 1999 was a conflict between India and Pakistan, fought in the Kargil district of Jammu and Kashmir (now Ladakh) between May and July 1999. It was triggered when Pakistani soldiers and militants, disguised as insurgents, infiltrated Indian positions along the Line of Control (LoC) in the high-altitude Kargil sector. Their objective was to cut off India’s strategic National Highway 1A, which connected Srinagar to Leh, and force India to negotiate on Kashmir.</p>
+      <p>India launched "Operation Vijay" to reclaim the occupied territories. Despite the extreme conditions of high-altitude warfare, the Indian Army, with support from the Indian Air Force (Operation Safed Sagar), launched a series of offensives. Indian soldiers fought valiantly, recapturing key peaks like Tololing, Tiger Hill, and Point 4875. The war saw intense artillery shelling, airstrikes, and hand-to-hand combat in freezing temperatures at altitudes above 16,000 feet.</p>
+      <p>Under international pressure, including from the United States, Pakistan was forced to withdraw its forces. On July 26, 1999, India declared victory after successfully pushing back the infiltrators. This day is now observed as Kargil Vijay Diwas to honor the bravery and sacrifice of the soldiers who fought for the nation.
+
+        The war had significant consequences for both countries. India’s military and intelligence agencies strengthened their border security strategies, while Pakistan faced diplomatic isolation. The conflict also led to political turmoil in Pakistan, eventually resulting in a coup by General Pervez Musharraf, who overthrew Prime Minister Nawaz Sharif.</p>
+        <p>The Kargil War is remembered as a testament to the courage and resilience of the Indian armed forces. It highlighted the importance of military preparedness and reinforced India’s commitment to protecting its territorial integrity. The sacrifice of Indian soldiers in this war continues to inspire future generations to serve the nation with dedication and valor.</p>
+        
+      
+     
+    </section>
+  </main>
+
+  <script>
+    const speakButton = document.getElementById('speak-btn');
+    const synth = window.speechSynthesis;
+    let isSpeaking = false;
+    let utterance;
+
+    speakButton.addEventListener('click', () => {
+      if (isSpeaking) {
+        synth.cancel();
+        isSpeaking = false;
+        speakButton.textContent = '🔊 Speak';
+      } else {
+        let textToRead = '';
+        document.querySelectorAll('#tribute-info p').forEach(p => {
+          textToRead += p.innerText + ' ';
+        });
+
+        utterance = new SpeechSynthesisUtterance(textToRead);
+        utterance.lang = 'en-IN'; // Set the language to Indian English
+        utterance.rate = 1; // Normal speaking rate
+        utterance.pitch = 1; // Normal pitch
+
+        // Attempt to find an Indian-accented male voice
+        const voices = synth.getVoices();
+        const indianVoice = voices.find(voice => voice.lang === 'en-IN' && voice.name.toLowerCase().includes('male'));
+        if (indianVoice) {
+          utterance.voice = indianVoice;
+        } else {
+          // If no Indian male voice is found, use any available Indian voice
+          utterance.voice = voices.find(voice => voice.lang === 'en-IN') || voices[0];
+        }
+
+        synth.speak(utterance);
+        isSpeaking = true;
+        speakButton.textContent = '⏹ Stop';
+
+        utterance.onend = () => {
+          isSpeaking = false;
+          speakButton.textContent = '🔊 Speak';
+        };
+      }
+    });
+
+    // Ensure voices are loaded before selecting one
+    window.speechSynthesis.onvoiceschanged = () => {
+      const voices = synth.getVoices();
+      console.log("Available voices:", voices);
+    };
+  </script>
+</body>
+</html>

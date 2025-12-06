@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sino-Indian War-1962</title>
+  <link rel="stylesheet" href="kw4.css">
+  <style>
+    /* Increase font size for better readability */
+    body {
+      font-size: 1.2rem;
+    }
+
+    /* Transparent voice button with fixed position and smaller size */
+    #speak-btn {
+      font-size: 1rem; /* Smaller font size */
+      padding: 8px 15px; /* Smaller padding */
+      position: fixed; /* Keep the button fixed in the same spot */
+      top: 1cm; /* Move the button slightly higher */
+      right: 20px;
+      cursor: pointer;
+      background-color: transparent;
+      color: #477ca7;
+      border: 2px solid black; /* Black border */
+      border-radius: 5px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      z-index: 1000; /* Ensure it's on top of other elements */
+    }
+
+    #speak-btn:hover {
+      background-color: #477ca7;
+      color: white;
+    }
+
+    /* Make headings and text larger */
+    h1, h2 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <button id="speak-btn">🔊 Speak</button>
+  
+  <main id="main">
+    <h1 id="title">Indo-Pakistani War of 1971</h1>
+    <h2> Bangladesh Liberation War, India supported East Pakistan's independence</h2>
+    
+    <figure id="img-div">
+      <img id="image" src="https://lh6.googleusercontent.com/proxy/cGIdn78JcsBynKby_KSlh5yLiKDSpwCiBhs3louskG8am0DvJjg_o4Q7_CRULehXyh0LLMRfgMcCdB0uUZxl0dHqJnbEAuBIylvorSzmKymyKzRqnTjLG3h-sLt1lwrA99vjxsiuekGHdYBeOKKHCqLb3AAWW07I8w" 
+           alt="Kashmir War Image" style="height: 400px; width: 800px;">
+      <figcaption id="img-caption">Indo-Pakistani War of 1971</figcaption>
+    </figure>
+
+    <section id="tribute-info">
+      <p>The Indo-Pak War of 1971 was a significant conflict between India and Pakistan, fought from December 3 to December 16, 1971. The war was triggered by Pakistan's military crackdown on East Pakistan (now Bangladesh) in March 1971, which led to a massive humanitarian crisis and the displacement of millions of refugees into India. India, under Prime Minister Indira Gandhi, extended diplomatic and military support to the Mukti Bahini, the Bangladeshi resistance force fighting for independence from Pakistan.</p>
+       <p>On December 3, 1971, Pakistan launched preemptive airstrikes on Indian airbases, leading to a full-scale war on both the eastern and western fronts. The Indian Army, in coordination with the Mukti Bahini, launched a swift and decisive offensive in East Pakistan. The Indian Navy also played a crucial role, enforcing a naval blockade and destroying Pakistan’s capabilities in the Bay of Bengal and Arabian Sea. The Indian Air Force achieved air superiority, further crippling Pakistan's defense.
+
+        The war ended on December 16, 1971, with the surrender of 93,000 Pakistani troops in Dhaka, marking one of the biggest surrenders in military history. This led to the creation of Bangladesh as an independent nation. The signing of the Instrument of Surrender by Pakistan’s Lt. Gen. A.A.K. Niazi to India’s Lt. Gen. Jagjit Singh Aurora was a historic moment that changed the geopolitical landscape of South Asia.</p>
+        <p>The war had significant consequences. It led to a major defeat for Pakistan, the independence of Bangladesh, and a shift in regional power dynamics. India emerged as a dominant force in South Asia, and Pakistan faced political turmoil, eventually leading to the resignation of President Yahya Khan. The Shimla Agreement (1972) was later signed between India and Pakistan to establish peace and resolve future conflicts diplomatically.
+
+            The Indo-Pak War of 1971 is remembered for India's military efficiency, strategic planning, and humanitarian intervention. It remains one of the most decisive wars in modern history, showcasing the Indian Army’s capabilities and commitment to regional stability. The war also strengthened India’s global standing and cemented its role as a key player in South Asian geopolitics.</p>
+      
+     
+    </section>
+  </main>
+
+  <script>
+    const speakButton = document.getElementById('speak-btn');
+    const synth = window.speechSynthesis;
+    let isSpeaking = false;
+    let utterance;
+
+    speakButton.addEventListener('click', () => {
+      if (isSpeaking) {
+        synth.cancel();
+        isSpeaking = false;
+        speakButton.textContent = '🔊 Speak';
+      } else {
+        let textToRead = '';
+        document.querySelectorAll('#tribute-info p').forEach(p => {
+          textToRead += p.innerText + ' ';
+        });
+
+        utterance = new SpeechSynthesisUtterance(textToRead);
+        utterance.lang = 'en-IN'; // Set the language to Indian English
+        utterance.rate = 1; // Normal speaking rate
+        utterance.pitch = 1; // Normal pitch
+
+        // Attempt to find an Indian-accented male voice
+        const voices = synth.getVoices();
+        const indianVoice = voices.find(voice => voice.lang === 'en-IN' && voice.name.toLowerCase().includes('male'));
+        if (indianVoice) {
+          utterance.voice = indianVoice;
+        } else {
+          // If no Indian male voice is found, use any available Indian voice
+          utterance.voice = voices.find(voice => voice.lang === 'en-IN') || voices[0];
+        }
+
+        synth.speak(utterance);
+        isSpeaking = true;
+        speakButton.textContent = '⏹ Stop';
+
+        utterance.onend = () => {
+          isSpeaking = false;
+          speakButton.textContent = '🔊 Speak';
+        };
+      }
+    });
+
+    // Ensure voices are loaded before selecting one
+    window.speechSynthesis.onvoiceschanged = () => {
+      const voices = synth.getVoices();
+      console.log("Available voices:", voices);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9; /* Light neutral background for better readability */
+    color: #333; /* Dark text for readability */
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #003366; /* Deep blue for a calm and professional tone */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    background-color: #004080; /* Slightly lighter blue for navigation */
+    border-radius: 5px;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 12px 20px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+
+
+/* News Ticker */
+.news-ticker {
+    background-color: #e60000; /* Bold red to attract attention */
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Schemes Section */
+.schemes {
+    padding: 50px 0;
+    background-color: #ffffff; /* White background for sections for better focus */
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+/* Section Titles */
+h2 {
+    color: #003366; /* Dark blue for section titles */
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+h3 {
+    background-color: #003366; /* Matching blue for smaller titles */
+    color: white;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+/* Government Schemes Section */
+.government-schemes-section {
+    padding: 50px 0;
+    background-color: #38b8a7; /* White background for contrast */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
+}
+
+/* Container for centralizing content */
+.government-schemes-section .container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+/* Section Title */
+.government-schemes-section .section-title {
+    color: #003366; /* Dark blue for title */
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center; /* Ensures title is centered */
+}
+
+/* Section Description */
+.government-schemes-section .section-description {
+    color: #333; /* Standard text color */
+    font-size: 18px;
+    margin-bottom: 30px;
+    text-align: center; /* Ensures description is centered */
+}
+
+/* Scheme List */
+.government-schemes-section .scheme-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 18px;
+    color: #333; /* Ensuring good readability */
+    line-height: 1.8;
+    text-align: left; /* Left-align the list items */
+    max-width: 700px;
+    margin: 0 auto; /* Centers the list */
+}
+
+/* Scheme List Items */
+.government-schemes-section .scheme-list li {
+    margin-bottom: 20px; /* Adds spacing between items */
+    padding-left: 20px; /* Indentation for better readability */
+    position: relative;
+}
+
+/* Bullet Point Style */
+.government-schemes-section .scheme-list li:before {
+    content: "•"; /* Custom bullet point */
+    color: #003366; /* Dark blue for consistency */
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Scheme Item Text */
+.government-schemes-section .scheme-list li strong {
+    color: #003366; /* Dark blue for emphasis */
+    font-weight: bold;
+}
+
+/* Hover Effects on List Items */
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .government-schemes-section .container {
+        width: 90%; /* Adjust container width on smaller screens */
+    }
+
+    .government-schemes-section .section-title {
+        font-size: 28px; /* Reduce title size on small screens */
+    }
+
+    .government-schemes-section .section-description {
+        font-size: 16px; /* Smaller text on smaller screens */
+    }
+
+    .government-schemes-section .scheme-list {
+        font-size: 16px; /* Reduce font size of list items */
+    }
+}
+
+/* Tables */
+.table-container {
+    width: 100%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Slight shadow with larger blur for a clean look */
+    border-radius: 10px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 14px;
+    text-align: left;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+table th {
+    background-color: #003366; /* Matching dark blue for table header */
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9; /* Light gray for even rows for readability */
+}
+
+/* Hover Effect */
+table tr:hover {
+    background-color: #f1f1f1; /* Light gray hover effect */
+    transition: 0.3s;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #003366; /* Dark blue for links to maintain consistency */
+}
+
+
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

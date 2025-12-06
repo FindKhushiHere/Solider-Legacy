@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Coding By CodingNepal - www.codingnepalweb.com -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Slider HTML and CSS | CodingNepal</title>
+  <!-- Linking SwiperJS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link href="tofl.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container swiper">
+    <div class="slider-wrapper">
+      <div class="card-list swiper-wrapper">
+        <div class="card-item swiper-slide">
+          <img src="https://th-i.thgim.com/public/news/national/usivrx/article25591069.ece/alternates/FREE_1200/SANDEEP" alt="User Image" class="user-image">
+          <h3 class="user-name">SANDEEP UNNIKRISHNAN</h3>
+          <p class="user-profession">Major</p>
+          <button class="message-button"><a href="story-1.html">Read more...</a></button>
+        </div>
+
+        <div class="card-item swiper-slide">
+          <img src="data:image/jpeg;base64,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" alt="User Image" class="user-image">
+          <h2 class="user-name">MOHIT SHARMA</h2>
+          <p class="user-profession">Major</p>
+          <button class="message-button"><a href="story-2.html">Read more...</a></button>
+        </div>
+
+        <div class="card-item swiper-slide">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdjGPizGorx6XokPaaAOKNtZINMdO3fbqzvg&s" alt="User Image" class="user-image">
+          <h2 class="user-name">SIDDHANT CHHETRI</h2>
+          <p class="user-profession">Paratrooper</p>
+          <button class="message-button"><a href="story-3.html">Read more...</a></button>
+        </div>
+
+        <div class="card-item swiper-slide">
+          <img src="https://assets.timelinedaily.com/w/1203x902/2024/07/captain-anshuman-singh-1.jpeg.webp" alt="User Image" class="user-image">
+          <h2 class="user-name">ANSHUMAN SINGH</h2>
+          <p class="user-profession">Captain</p>
+          <button class="message-button"><a href="story-4.html">Read more...</a></button>
+        </div>
+
+        <div class="card-item swiper-slide">
+          <img src="https://img.etimg.com/thumb/width-1200,height-1200,imgsize-160085,resizemode-75,msid-82878265/news/defence/mig-21-crash-nda-pays-homage-to-sqn-ldr-abhinav-choudhary.jpg" alt="User Image" class="user-image">
+          <h2 class="user-name"> ABHINAV CHAUDHARY</h2>
+          <p class="user-profession">Squadron leader</p>
+          <button class="message-button"><a href="story-5.html">Read more...</a></button>
+        </div>
+
+        <div class="card-item swiper-slide">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4jhcOAnE56yO5UphnA-aBEW1Nb8H1At9peQ&s" alt="User Image" class="user-image">
+          <h2 class="user-name">ADVITIYA BAl</h2>
+          <p class="user-profession">Flight Lieutenant </p>
+          <button class="message-button"><a href="story-6.html">Read more...</a></button>
+        </div>
+        <div class="card-item swiper-slide">
+          <img src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202110/rishi_kumar-sixteen_nine.jpg" alt="User Image" class="user-image">
+          <h2 class="user-name"> RISHI KUMAR</h2>
+          <p class="user-profession"> Lieutenant </p>
+          <button class="message-button"><a href="story-7.html">Read more...</a></button>
+        </div>
+        <div class="card-item swiper-slide">
+          <img src="https://honourpoint.in/wp-content/uploads/2024/03/3Lt-Abhinav-Nagori.jpg" alt="User Image" class="user-image">
+          <h2 class="user-name">ABHINAV NAGORI</h2>
+          <p class="user-profession">Lieutenant(Navy) </p>
+          <button class="message-button"><a href="story-8.html">Read more...</a></button>
+        </div>
+      </div>
+
+      <div class="swiper-pagination"></div>
+      <div class="swiper-slide-button swiper-button-prev"></div>
+      <div class="swiper-slide-button swiper-button-next"></div>
+    </div>
+  </div>
+
+  <!-- Linking SwiperJS script -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  
+
+  <!-- Linking custom script -->
+  <script src="tofl.js"></script>
+  
+</body>
+</html>

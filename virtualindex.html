@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Memorial Creation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/virtualstyle.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Create Hero's Legacy</h1>
+    </header>
+    
+    <div class="form-wrap">
+        <div class="form-html">
+            <input id="tab-1" type="radio" name="tab" class="storytelling-tab" checked>
+            <label for="tab-1" class="tab">Storytelling</label>
+            <input id="tab-2" type="radio" name="tab" class="tale-tab">
+            <label for="tab-2" class="tab">Hero's Legacy Book</label>
+
+            <div class="form-content">
+                <!-- Storytelling Form -->
+                <div class="storytelling-content">
+                    <form action="/submit_storytelling" method="POST" enctype="multipart/form-data">
+                        <h2>Storytelling</h2>
+                        <div class="group">
+                            <label for="name-story" class="label">Your Name*</label>
+                            <input id="name-story" type="text" name="name" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="email-story" class="label">Your Email*</label>
+                            <input id="email-story" type="email" name="email" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="phone-story" class="label">Your Phone*</label>
+                            <input id="phone-story" type="tel" name="phone" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="rank-story" class="label">Soldier's Rank </label>
+                            
+                            <select id="rank" name="rank">
+                              <option value="" disabled selected>--- Select ---</option>
+                              <option value="Sepoy">Sepoy</option>
+                              <option value="Lance Naik">Lance Naik</option>
+                              <option value="Naik">Naik</option>
+                              <option value="Havildar">Havildar</option>
+                              <option value="Nb Subedar">Nb Subedar</option>
+                              <option value="Subedar">Subedar</option>
+                              <option value="Subedar Major">Subedar Major</option>
+                              <option value="Lieutenant">Lieutenant</option>
+                              <option value="Captain">Captain</option>
+                              <option value="Major">Major</option>
+                              <option value="Lieutenant Colonel">Lieutenant Colonel</option>
+                              <option value="Colonel">Colonel</option>
+                              <option value="Brigadier">Brigadier</option>
+                              <option value="Major General">Major General</option>
+                              <option value="Lieutenant General">Lieutenant General</option>
+                              <option value="General">General</option>
+                            </select>
+                                         
+                        </div>
+                        <div class="group">
+                            <label for="message-story" class="label">Message</label>
+                            <textarea id="message-story" name="message" class="input" placeholder="Share the story of motivation and sacrifices"></textarea>
+                        </div>
+                        <div class="group">
+                            <label for="file-story" class="label">Upload File</label>
+                            <input id="file-story" type="file" name="file" class="input">
+                        </div>
+                        <div class="group">
+                            <p style="color: white;">We may contact you for clarification and authentication purposes.</p>
+                            <button type="submit" class="button">Submit</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tale of Legends Form -->
+                <div class="tale-content">
+                    <form action="/submit_taleoflegends" method="POST" enctype="multipart/form-data">
+                        <h2>Hero's Legacy Book</h2>
+                        <div class="group">
+                            <label for="name-tale" class="label">Your Name*</label>
+                            <input id="name-tale" type="text" name="name" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="email-tale" class="label">Your Email*</label>
+                            <input id="email-tale" type="email" name="email" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="phone-tale" class="label">Your Phone*</label>
+                            <input id="phone-tale" type="tel" name="phone" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="relation-tale" class="label">Relation with Soldier*</label>
+                            <input id="relation-tale" type="text" name="relation" class="input" required>
+                        </div>
+                        <div class="group">
+                            <label for="rank-tale" class="label">Soldier's Rank</label>
+                            
+                            <select id="rank" name="rank">
+                              <option value="" disabled selected>--- Select ---</option>
+                              <option value="Sepoy">Sepoy</option>
+                              <option value="Lance Naik">Lance Naik</option>
+                              <option value="Naik">Naik</option>
+                              <option value="Havildar">Havildar</option>
+                              <option value="Nb Subedar">Nb Subedar</option>
+                              <option value="Subedar">Subedar</option>
+                              <option value="Subedar Major">Subedar Major</option>
+                              <option value="Lieutenant">Lieutenant</option>
+                              <option value="Captain">Captain</option>
+                              <option value="Major">Major</option>
+                              <option value="Lieutenant Colonel">Lieutenant Colonel</option>
+                              <option value="Colonel">Colonel</option>
+                              <option value="Brigadier">Brigadier</option>
+                              <option value="Major General">Major General</option>
+                              <option value="Lieutenant General">Lieutenant General</option>
+                              <option value="General">General</option>
+                            </select>
+                            
+                        </div>
+                        <div class="group">
+                            <label for="message-tale" class="label">Message</label>
+                            <textarea id="message-tale" name="message" class="input" placeholder="Share the fallen soldier's story"></textarea>
+                        </div>
+                        <div class="group">
+                            <label for="file-tale" class="label">Upload File</label>
+                            <input id="file-tale" type="file" name="file" class="input">
+                        </div>
+                        <div class="group">
+                            <p class="white-text">We may contact you for clarification and authentication purposes.</p>
+                            <button type="submit" class="button">Submit</button>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+     <!-- Note Section -->
+     <div class="note-section">
+        <h2>Significance of Contribution</h2>
+        <p>Honoring our brave soldiers is a noble endeavor, and your contribution is essential in creating lasting tributes to their extraordinary courage and dedication. By sharing their stories, you help preserve the legacy of these heroes, ensuring their sacrifices inspire generations to come.</p>
+  
+        <hr>
+  
+        <h3>Who Can Be Honored?</h3>
+        <p>You can create a memorial under the following categories:</p>
+        <ul>
+          <li><strong>Storytelling</strong> - For soldiers who endured hardships or made significant contributions during their service and have since retired or been discharged. Their stories of resilience and dedication deserve to be shared.</li>
+          <li><strong>Hero's Legacy Book</strong> - For soldiers who made the ultimate sacrifice in the line of duty or who have passed away after completing their journey of life. This category honors their valor and the legacy they leave behind.</li>
+        </ul>
+  
+        <hr>
+  
+        <h3>Content for the Memorial</h3>
+        <p>Share the story of the soldier you wish to honor through text, photos, or videos using the form provided. After verification, your submission will be used to create a memorial that preserves their legacy for generations to cherish and remember.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/assets/js/footer.js"></script>
+    
+  
+</body>
+</html>
